@@ -142,3 +142,24 @@ GET /api/v1/items?limit=20&cursor=eyJpZCI6IjQyIn0
 - Iterate while `hasMore: true`, passing `nextCursor` as next request's `cursor`
 
 Offset pagination is **deprecated** — use cursor.
+
+
+## Caching
+
+Kimi-Linear uses a multi-level cache strategy.
+
+### L1 — Process-local
+- Caffeine: `maximumSize=1000`, `expireAfterWrite=60s`
+- For hot config lookups that rarely change
+
+### L2 — Distributed
+- Redis: shared across instances
+- TTL = 300s by default
+- Cache key format: `Kimi-Linear:{entity}:{id}`
+
+### Invalidation
+- Write-through: on update, L2 evicted + event published
+- Subscribers evict their local L1 on receive
+
+### Observability
+Cache hit/miss exposed as Micrometer metrics.
