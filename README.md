@@ -116,3 +116,29 @@ If you found our work useful, please cite
     primaryClass  = {cs.CL}
 }
 ```
+
+
+## Pagination
+
+All list endpoints support cursor-based pagination.
+
+### Request
+```http
+GET /api/v1/items?limit=20&cursor=eyJpZCI6IjQyIn0
+```
+
+### Response
+```json
+{
+  "items": [...],
+  "nextCursor": "eyJpZCI6IjYyIn0",
+  "hasMore": true
+}
+```
+
+### Rules
+- `limit`: 1–100, default 20
+- `cursor`: opaque string — do not parse
+- Iterate while `hasMore: true`, passing `nextCursor` as next request's `cursor`
+
+Offset pagination is **deprecated** — use cursor.
