@@ -163,3 +163,11 @@ Kimi-Linear uses a multi-level cache strategy.
 
 ### Observability
 Cache hit/miss exposed as Micrometer metrics.
+
+
+## Docker Notes
+Images are automatically built via GitHub Actions.
+Pin specific tags to avoid unexpected breaking updates.
+Review image contents before running in production.
+## License
+[![License-MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
